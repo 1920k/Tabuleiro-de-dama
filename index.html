@@ -1,152 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Docce Maria 🍰</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --fundo: #FAF6F3;
-      --bege-botao: #E9E4DE;
-      --verde-oliva: #6B7C68;
-      --texto-principal: #5A3D2B;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--fundo);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      color: var(--texto-principal);
-      padding: 20px;
-    }
-
-    .logo {
-      text-align: center;
-      margin-bottom: 20px;
-      animation: fadeIn 1s ease-in-out;
-    }
-
-    .logo img {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 10px;
-      border: 3px solid var(--bege-botao);
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    h1 {
-      font-size: 22px;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    p {
-      font-size: 14px;
-      color: #7A6C5E;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
-
-    .link-container {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      width: 100%;
-      max-width: 380px;
-      animation: fadeInUp 1.2s ease-in-out;
-    }
-
-    .link {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 15px;
-      transition: all 0.3s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .link.catalogo {
-      background-color: var(--bege-botao);
-      color: var(--texto-principal);
-    }
-
-    .link.catalogo:hover {
-      background-color: #d9d2c9;
-      transform: scale(1.03);
-    }
-
-    .link.whatsapp {
-      background-color: var(--verde-oliva);
-      color: #fff;
-    }
-
-    .link.whatsapp:hover {
-      background-color: #5c6c59;
-      transform: scale(1.03);
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 12px;
-      color: #9C8C7C;
-      animation: fadeIn 1.5s ease-in;
-    }
-
-    /* Animações suaves */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Responsividade */
-    @media (max-width: 600px) {
-      h1 { font-size: 20px; }
-      p { font-size: 13px; }
-      .link { font-size: 14px; padding: 13px; }
-      .logo img { width: 100px; height: 100px; }
-    }
-  </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jogo de Dama - Simples</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+    <div class="sidebar">
+        <h2>Jogo de Dama (simples)</h2>
 
-  <div class="logo">
-    <img src="./432601120_756999779716872_3578217863909868095_n.jpg" alt="Logo Docce Maria">
-    <h1>Docce Maria</h1>
-    <p>Que bom que você veio! 💕<br>Como posso adoçar o seu dia?</p>
-  </div>
+        <label>Jogador 1 (preto)</label>
+        <input id="p1-name" placeholder="Nome P1" />
+        <div>Rating: <span id="p1-rating">1200</span></div>
+        <button id="p1-win">Declarar vitória P1</button>
 
-  <div class="link-container">
-    <!-- 🧁 Link corrigido para abrir o catálogo PDF -->
-    <a href="./Cópia de MODELO CATÁLOGO GC 2025_SOFISTICADO (8).pdf" target="_blank" class="link catalogo">📖 Ver Catálogo de Encomenda</a>
+        <hr />
 
-    <!-- 💬 Link do WhatsApp -->
-    <a href="https://wa.me/message/G2ECLN3PUIIBH1" target="_blank" class="link whatsapp">💬 Falar pelo WhatsApp</a>
-  </div>
+        <label>Jogador 2 (vermelho)</label>
+        <input id="p2-name" placeholder="Nome P2" />
+        <div>Rating: <span id="p2-rating">1200</span></div>
+        <button id="p2-win">Declarar vitória P2</button>
 
-  <footer>© 2025 Docce Maria – Feito com amor 🍰</footer>
+        <hr />
+        <button id="reset">Resetar tabuleiro</button>
+        <p class="note">Movimento simples: diagonal 1 casa (sem capturas). Ranking Elo com K=32.</p>
+        <style>
+            :root {
+                --square-size: 64px;
+                --light: #f0d9b5;
+                --dark: #b58863;
+                --black: #222;
+                --red: #c0392b;
+                --accent: #66ccff;
+            }
+
+            * {
+                box-sizing: border-box;
+                font-family: Arial, Helvetica, sans-serif
+            }
+
+            body {
+                display: flex;
+                height: 100vh;
+                margin: 0;
+                background: #fafafa
+            }
+
+            .sidebar {
+                width: 280px;
+                padding: 16px;
+                border-right: 1px solid #ddd;
+                background: #fff
+            }
+
+            main {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center
+            }
+
+            #board {
+                display: grid;
+                grid-template-columns: repeat(8, var(--square-size));
+                grid-template-rows: repeat(8, var(--square-size));
+                gap: 0;
+                border: 4px solid #333
+            }
+
+            .square {
+                width: var(--square-size);
+                height: var(--square-size);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative
+            }
+
+            .square.light {
+                background: var(--light)
+            }
+
+            .square.dark {
+                background: var(--dark)
+            }
+
+            .piece {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                color: #fff
+            }
+
+            .piece.black {
+                background: var(--black)
+            }
+
+            .piece.red {
+                background: var(--red)
+            }
+
+            .square.highlight {
+                outline: 3px solid var(--accent);
+                outline-offset: -3px
+            }
+
+            .note {
+                font-size: 12px;
+                color: #666
+            }
+
+            input {
+                width: 100%;
+                padding: 6px;
+                margin: 6px 0;
+                border: 1px solid #ccc;
+                border-radius: 4px
+            }
+
+            button {
+                width: 100%;
+                padding: 8px;
+                margin: 6px 0;
+                border: none;
+                background: #2d9cdb;
+                color: #fff;
+                border-radius: 4px;
+                cursor: pointer
+            }
+
+            button:active {
+                transform: translateY(1px)
+            }
+        </style>
+    </div>
+
+    <main>
+        <div id="board" data-testid="board"></div>
+    </main>
+
+    <script src="app.js"></script>
 </body>
+<script>
+    // Gerenciamento simples do tabuleiro + rating Elo (K=32)
+    const boardEl = document.getElementById('board');
+    const p1NameEl = document.getElementById('p1-name');
+    const p2NameEl = document.getElementById('p2-name');
+    const p1RatingEl = document.getElementById('p1-rating');
+    const p2RatingEl = document.getElementById('p2-rating');
+    const resetBtn = document.getElementById('reset');
+    const p1WinBtn = document.getElementById('p1-win');
+    const p2WinBtn = document.getElementById('p2-win');
+
+    const K = 32;
+    let state = {
+        squares: Array(64).fill(null), // null | {color:'black'|'red'}
+        selectedIndex: null
+    };
+
+    function initRatings() {
+        const p1 = localStorage.getItem('p1Rating') || '1200';
+        const p2 = localStorage.getItem('p2Rating') || '1200';
+        p1RatingEl.textContent = p1;
+        p2RatingEl.textContent = p2;
+        p1NameEl.value = localStorage.getItem('p1Name') || '';
+        p2NameEl.value = localStorage.getItem('p2Name') || '';
+    }
+    function saveNamesAndRatings() {
+        localStorage.setItem('p1Name', p1NameEl.value || '');
+        localStorage.setItem('p2Name', p2NameEl.value || '');
+        localStorage.setItem('p1Rating', p1RatingEl.textContent);
+        localStorage.setItem('p2Rating', p2RatingEl.textContent);
+    }
+
+    function createBoard() {
+        boardEl.innerHTML = '';
+        for (let i = 0; i < 64; i++) {
+            const row = Math.floor(i / 8);
+            const col = i % 8;
+            const isDark = (row + col) % 2 === 1;
+            const sq = document.createElement('div');
+            sq.className = 'square ' + (isDark ? 'dark' : 'light');
+            sq.dataset.index = i;
+            sq.setAttribute('data-testid', 'square');
+            boardEl.appendChild(sq);
+        }
+    }
+
+    function setupPieces() {
+        state.squares.fill(null);
+        // place black pieces (rows 0..2) on dark squares
+        for (let i = 0; i < 24; i++) {
+            // iterate positions on first 3 rows dark squares
+        }
+        for (let i = 0; i < 64; i++) {
+            const row = Math.floor(i / 8);
+            const col = i % 8;
+            const isDark = (row + col) % 2 === 1;
+            if (!isDark) continue;
+            if (row <= 2) state.squares[i] = { color: 'black' };
+            if (row >= 5) state.squares[i] = { color: 'red' };
+        }
+        renderPieces();
+    }
+
+    function renderPieces() {
+        // clear pieces
+        document.querySelectorAll('.piece').forEach(n => n.remove());
+        for (let i = 0; i < 64; i++) {
+            const sq = boardEl.children[i];
+            sq.classList.remove('highlight');
+            const p = state.squares[i];
+            if (p) {
+                const el = document.createElement('div');
+                el.className = `piece ${p.color}`;
+                el.dataset.index = i;
+                el.dataset.testid = 'piece';
+                el.addEventListener('click', onPieceClick);
+                sq.appendChild(el);
+            }
+        }
+    }
+
+    function onPieceClick(e) {
+        e.stopPropagation();
+        const idx = Number(e.currentTarget.dataset.index);
+        if (state.selectedIndex === idx) {
+            state.selectedIndex = null;
+            renderPieces();
+            return;
+        }
+        state.selectedIndex = idx;
+        showMoves(idx);
+    }
+
+    function showMoves(idx) {
+        renderPieces();
+        const row = Math.floor(idx / 8);
+        const col = idx % 8;
+        const color = state.squares[idx].color;
+        // directions: for both colors allow diagonals both ways (no forced direction)
+        const deltas = [-9, -7, 7, 9]; // diagonal offsets (careful with edges)
+        const moves = [];
+        for (const d of deltas) {
+            const t = idx + d;
+            if (t < 0 || t >= 64) continue;
+            // ensure same row difference == 1
+            const tr = Math.floor(t / 8);
+            if (Math.abs(tr - row) !== 1) continue;
+            if (state.squares[t] === null) {
+                moves.push(t);
+            }
+        }
+        moves.forEach(i => {
+            boardEl.children[i].classList.add('highlight');
+            boardEl.children[i].addEventListener('click', onMoveClick);
+        });
+    }
+
+    function onMoveClick(e) {
+        const idx = Number(e.currentTarget.dataset.index);
+        const from = state.selectedIndex;
+        if (from == null) return;
+        state.squares[idx] = state.squares[from];
+        state.squares[from] = null;
+        state.selectedIndex = null;
+        // remove listeners on squares
+        Array.from(boardEl.children).forEach(c => {
+            c.classList.remove('highlight');
+            c.replaceWith(c.cloneNode(true)); // remove attached click handlers
+        });
+        renderPieces();
+    }
+
+    function resetBoard() {
+        setupPieces();
+        saveNamesAndRatings();
+    }
+
+    function eloAfterResult(rA, rB, scoreA) { // scoreA: 1 win, 0 loss, 0.5 draw
+        const RA = Math.pow(10, rA / 400);
+        const RB = Math.pow(10, rB / 400);
+        const EA = RA / (RA + RB);
+        const EB = RB / (RA + RB);
+        const newA = Math.round(rA + K * (scoreA - EA));
+        const newB = Math.round(rB + K * ((1 - scoreA) - EB));
+        return [newA, newB];
+    }
+
+    p1WinBtn.addEventListener('click', () => {
+        const p1 = parseInt(p1RatingEl.textContent, 10);
+        const p2 = parseInt(p2RatingEl.textContent, 10);
+        const [n1, n2] = eloAfterResult(p1, p2, 1);
+        p1RatingEl.textContent = n1;
+        p2RatingEl.textContent = n2;
+        saveNamesAndRatings();
+    });
+    p2WinBtn.addEventListener('click', () => {
+        const p1 = parseInt(p1RatingEl.textContent, 10);
+        const p2 = parseInt(p2RatingEl.textContent, 10);
+        const [n1, n2] = eloAfterResult(p1, p2, 0);
+        p1RatingEl.textContent = n1;
+        p2RatingEl.textContent = n2;
+        saveNamesAndRatings();
+    });
+
+    resetBtn.addEventListener('click', resetBoard);
+    p1NameEl.addEventListener('change', saveNamesAndRatings);
+    p2NameEl.addEventListener('change', saveNamesAndRatings);
+
+    // inicialização
+    createBoard();
+    initRatings();
+    setupPieces();
+</script>
+
 </html>
